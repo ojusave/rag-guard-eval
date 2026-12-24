@@ -1,47 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
   <defs>
     <style>
-      .box { fill: #f8fafc; stroke: #0f766e; stroke-width: 2; rx: 8; }
-      .title { font: 600 14px system-ui, sans-serif; fill: #0f172a; }
-      .label { font: 12px system-ui, sans-serif; fill: #334155; }
-      .arrow { stroke: #0f766e; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+      .box { fill: #f8fafc; stroke: #0f766e; stroke-width: 1.8; rx: 6; }
+      .group { fill: #ecfdf5; stroke: #0f766e; stroke-width: 1.2; rx: 4; }
+      .title { font: 600 13px system-ui, sans-serif; fill: #0f172a; }
+      .label { font: 11px system-ui, sans-serif; fill: #334155; }
+      .small { font: 10px system-ui, sans-serif; fill: #475569; }
+      .arrow { stroke: #0f766e; stroke-width: 1.4; fill: none; marker-end: url(#arr); }
     </style>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#0f766e"/>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e"/>
     </marker>
   </defs>
-  <rect width="960" height="320" fill="#ffffff"/>
-  <text x="480" y="28" text-anchor="middle" class="title">rag-guard-eval evaluation flow</text>
+  <rect width="1000" height="420" fill="#ffffff"/>
+  <text x="500" y="24" text-anchor="middle" class="title">rag-guard-eval · evaluation flow</text>
 
-  <rect x="40" y="60" width="180" height="200" class="box"/>
-  <text x="130" y="85" text-anchor="middle" class="title">EvalInput</text>
-  <text x="130" y="115" text-anchor="middle" class="label">query</text>
-  <text x="130" y="140" text-anchor="middle" class="label">response</text>
-  <text x="130" y="165" text-anchor="middle" class="label">chunks</text>
-  <text x="130" y="190" text-anchor="middle" class="label">logprobs (opt)</text>
+  <rect x="20" y="50" width="160" height="160" class="box"/>
+  <text x="100" y="72" text-anchor="middle" class="title">EvalInput</text>
+  <text x="100" y="98" text-anchor="middle" class="small">query</text>
+  <text x="100" y="116" text-anchor="middle" class="small">response</text>
+  <text x="100" y="134" text-anchor="middle" class="small">chunks</text>
+  <text x="100" y="152" text-anchor="middle" class="small">prompt_logprobs (opt)</text>
+  <text x="100" y="170" text-anchor="middle" class="small">response_logprobs (opt)</text>
 
-  <rect x="280" y="80" width="200" height="160" class="box"/>
-  <text x="380" y="110" text-anchor="middle" class="title">RAGGuardEvaluator</text>
-  <text x="380" y="145" text-anchor="middle" class="label">built-in metrics</text>
-  <text x="380" y="170" text-anchor="middle" class="label">+ @custom_metric</text>
-  <text x="380" y="195" text-anchor="middle" class="label">latency telemetry</text>
+  <rect x="210" y="70" width="170" height="120" class="box"/>
+  <text x="295" y="95" text-anchor="middle" class="title">RAGGuardEvaluator</text>
+  <text x="295" y="120" text-anchor="middle" class="small">.evaluate(sample)</text>
+  <text x="295" y="142" text-anchor="middle" class="small">runs all metrics</text>
+  <text x="295" y="160" text-anchor="middle" class="small">+ custom_metrics</text>
+  <text x="295" y="178" text-anchor="middle" class="small">records latency</text>
 
-  <rect x="540" y="50" width="180" height="50" class="box"/>
-  <text x="630" y="80" text-anchor="middle" class="label">Groundedness</text>
-  <rect x="540" y="110" width="180" height="50" class="box"/>
-  <text x="630" y="140" text-anchor="middle" class="label">RAG Diagnostics</text>
-  <rect x="540" y="170" width="180" height="50" class="box"/>
-  <text x="630" y="200" text-anchor="middle" class="label">Uncertainty</text>
-  <rect x="540" y="230" width="180" height="50" class="box"/>
-  <text x="630" y="260" text-anchor="middle" class="label">Safety Guardrails</text>
+  <text x="430" y="48" class="title">Built-in metrics</text>
 
-  <rect x="760" y="100" width="160" height="120" class="box"/>
-  <text x="840" y="130" text-anchor="middle" class="title">EvalReport</text>
-  <text x="840" y="160" text-anchor="middle" class="label">scores</text>
-  <text x="840" y="185" text-anchor="middle" class="label">passed flags</text>
-  <text x="840" y="210" text-anchor="middle" class="label">latency_ms</text>
+  <rect x="420" y="60" width="220" height="70" class="group"/>
+  <text x="530" y="78" text-anchor="middle" class="label">Groundedness</text>
+  <text x="530" y="96" text-anchor="middle" class="small">context_adherence</text>
+  <text x="530" y="112" text-anchor="middle" class="small">completeness</text>
 
-  <path class="arrow" d="M220 160 H280"/>
-  <path class="arrow" d="M480 160 H540"/>
-  <path class="arrow" d="M720 160 H760"/>
+  <rect x="420" y="140" width="220" height="70" class="group"/>
+  <text x="530" y="158" text-anchor="middle" class="label">RAG Diagnostics</text>
+  <text x="530" y="176" text-anchor="middle" class="small">context_relevance</text>
+  <text x="530" y="192" text-anchor="middle" class="small">chunk_attribution · chunk_utilization</text>
+
+  <rect x="420" y="220" width="220" height="60" class="group"/>
+  <text x="530" y="238" text-anchor="middle" class="label">Uncertainty</text>
+  <text x="530" y="256" text-anchor="middle" class="small">prompt_perplexity · llm_uncertainty</text>
+
+  <rect x="420" y="290" width="220" height="70" class="group"/>
+  <text x="530" y="308" text-anchor="middle" class="label">Safety Guardrails</text>
+  <text x="530" y="326" text-anchor="middle" class="small">pii_guard</text>
+  <text x="530" y="342" text-anchor="middle" class="small">prompt_injection_guard · tone_and_safety</text>
+
+  <rect x="680" y="120" width="280" height="160" class="box"/>
+  <text x="820" y="145" text-anchor="middle" class="title">EvalReport</text>
+  <text x="820" y="170" text-anchor="middle" class="small">results: dict[str, MetricResult]</text>
+  <text x="820" y="190" text-anchor="middle" class="small">· score · passed · latency_ms</text>
+  <text x="820" y="208" text-anchor="middle" class="small">· details</text>
+  <text x="820" y="232" text-anchor="middle" class="small">total_latency_ms</text>
+  <text x="820" y="252" text-anchor="middle" class="small">all_passed · to_dict()</text>
+
+  <path class="arrow" d="M180 130 H210"/>
+  <path class="arrow" d="M380 130 H420"/>
+  <path class="arrow" d="M640 200 H680"/>
 </svg>
