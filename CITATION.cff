@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "rag-guard-eval: Unified Diagnostic Evaluation for RAG Groundedness, Efficiency, and Safety"
+type: software
+authors:
+  - family-names: Save
+    given-names: Ojus M
+license: Apache-2.0
+repository-code: "https://github.com/ojusave/rag-guard-eval"
+version: 0.1.0
+date-released: 2026-12-24
