@@ -2,6 +2,10 @@
 
 Unified diagnostic evaluation suite for RAG groundedness, chunk utilization, uncertainty, and real-time LLM safety guardrails.
 
+<p align="center">
+  <img src="docs/architecture.svg" alt="EvalInput flows through RAGGuardEvaluator into groundedness, RAG diagnostics, uncertainty, and safety guardrails, producing an EvalReport with latency telemetry." width="960" />
+</p>
+
 ## What it measures
 
 - **Groundedness**: Context Adherence (precision) and Completeness (recall)
@@ -25,6 +29,10 @@ pip install -e ".[dev]"
 pytest -v
 ```
 
+<p align="center">
+  <img src="docs/pytest.svg" alt="pytest output showing four tests passed." width="720" />
+</p>
+
 ```python
 from rag_guard_eval import EvalInput, RAGGuardEvaluator
 
@@ -36,6 +44,18 @@ sample = EvalInput(
 
 report = RAGGuardEvaluator().evaluate(sample)
 print(report.to_dict())
+```
+
+## Flow
+
+```mermaid
+flowchart LR
+  A[EvalInput] --> B[RAGGuardEvaluator]
+  B --> C[Groundedness]
+  B --> D[RAG Diagnostics]
+  B --> E[Uncertainty]
+  B --> F[Safety Guardrails]
+  C & D & E & F --> G[EvalReport]
 ```
 
 ## Notes
