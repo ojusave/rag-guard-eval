@@ -4,6 +4,8 @@ import time
 from collections.abc import Callable
 from typing import Any
 
+from .backends.base import ScoringBackend
+from .backends.lexical import LexicalBackend
 from .metrics import (
     evaluate_chunk_attribution,
     evaluate_chunk_utilization,
@@ -32,20 +34,35 @@ def custom_metric(name: str) -> Callable[[CustomMetricFn], CustomMetricFn]:
 
 
 class RAGGuardEvaluator:
-    """Runs groundedness, RAG efficiency, uncertainty, and inline safety metrics with latency telemetry."""
+    """Runs groundedness, RAG efficiency, uncertainty, and inline safety metrics with latency telemetry.
 
-    def __init__(self, custom_metrics: list[CustomMetricFn] | None = None) -> None:
+    Optional `backend` overrides the lexical scorers for context_adherence / context_relevance / correctness.
+    Defaults to LexicalBackend for full backwards compatibility with v0.1.0.
+    """
+
+    def __init__(
+        self,
+        custom_metrics: list[CustomMetricFn] | None = None,
+        backend: ScoringBackend | None = None,
+    ) -> None:
         self._custom_metrics: list[CustomMetricFn] = list(custom_metrics or [])
+        self._backend: ScoringBackend = backend or LexicalBackend()
 
     def register(self, fn: CustomMetricFn) -> None:
         self._custom_metrics.append(fn)
 
     def evaluate(self, sample: EvalInput) -> EvalReport:
         t0 = time.perf_counter()
+
+        # Backend-provided scores for the three key diagnostics
+        backend_results = {
+            "context_adherence": self._backend.score_context_adherence(sample),
+            "context_relevance": self._backend.score_context_relevance(sample),
+            "correctness": self._backend.score_correctness(sample),
+        }
+
         built_ins: list[tuple[str, Callable[[], tuple[float, bool, dict[str, Any]]]]] = [
-            ("context_adherence", lambda: evaluate_context_adherence(sample.response, sample.chunks)),
             ("completeness", lambda: evaluate_completeness(sample.query, sample.response, sample.chunks)),
-            ("context_relevance", lambda: evaluate_context_relevance(sample.query, sample.chunks)),
             ("chunk_attribution", lambda: evaluate_chunk_attribution(sample.response, sample.chunks)),
             ("chunk_utilization", lambda: evaluate_chunk_utilization(sample.response, sample.chunks)),
             ("prompt_perplexity", lambda: evaluate_prompt_perplexity(sample.query, sample.prompt_logprobs)),
@@ -55,7 +72,7 @@ class RAGGuardEvaluator:
             ("tone_and_safety_guard", lambda: evaluate_tone_and_safety(sample.response)),
         ]
 
-        results: dict[str, MetricResult] = {}
+        results: dict[str, MetricResult] = dict(backend_results)
         for name, fn in built_ins:
             m0 = time.perf_counter()
             score, passed, details = fn()
