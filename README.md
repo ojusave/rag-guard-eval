@@ -2,19 +2,26 @@
 
 Unified diagnostic evaluation suite for RAG groundedness, chunk utilization, uncertainty, and real-time LLM safety guardrails.
 
-## Features
+## What it measures
 
 - **Groundedness**: Context Adherence (precision) and Completeness (recall)
-- **RAG Diagnostics**: Context Relevance, Chunk Attribution, Chunk Utilization
+- **RAG diagnostics**: Context Relevance, Chunk Attribution, Chunk Utilization
 - **Uncertainty**: Prompt Perplexity and LLM token uncertainty
-- **Safety Guardrails**: PII detection, Prompt Injection, Toxicity/Sexism/Tone
-- Custom metric SDK via `@custom_metric`
-- Latency telemetry on every metric
+- **Safety guardrails**: PII detection, Prompt Injection, Toxicity / Sexism / Tone
+- Custom metrics via the `@custom_metric` decorator
+- Per-metric and total latency telemetry
 
-## Quick Start
+## Setup
 
-```bash
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e ".[dev]"
+```
+
+## Run
+
+```sh
 pytest -v
 ```
 
@@ -31,6 +38,6 @@ report = RAGGuardEvaluator().evaluate(sample)
 print(report.to_dict())
 ```
 
-## License
+## Notes
 
-Apache-2.0
+Zero-dependency core. Optional `llm` extra for API-based judges. Metrics are lexical / heuristic by default and can accept logprobs when provided. Apache-2.0.
