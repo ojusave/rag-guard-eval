@@ -1,6 +1,18 @@
-# rag-guard-eval
+<h1 align="center">rag-guard-eval</h1>
+<p align="center"><b>Unified diagnostic evaluation for RAG groundedness, chunk utilization, uncertainty, and real-time safety guardrails.</b></p>
 
-Unified diagnostic evaluation suite for RAG groundedness, chunk utilization, uncertainty, and real-time LLM safety guardrails.
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" /></a>
+  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square" alt="Apache 2.0" /></a>
+  <a href="https://github.com/ojusave/rag-guard-eval"><img src="https://img.shields.io/badge/version-0.1.0-green?style=flat-square" alt="v0.1.0" /></a>
+</p>
+
+<p align="center">
+  <a href="#setup">Setup</a> ·
+  <a href="#run">Run</a> ·
+  <a href="#what-it-measures">What it measures</a> ·
+  <a href="#flow">Flow</a>
+</p>
 
 <p align="center">
   <img src="docs/architecture.svg" alt="EvalInput flows through RAGGuardEvaluator into groundedness, RAG diagnostics, uncertainty, and safety guardrails, producing an EvalReport with latency telemetry." width="960" />
@@ -60,4 +72,4 @@ flowchart LR
 
 ## Notes
 
-Zero-dependency core. Optional `llm` extra for API-based judges. Metrics are lexical / heuristic by default and can accept logprobs when provided. Apache-2.0.
+Zero-dependency core. Optional `llm` extra for API-based judges. Metrics are lexical / heuristic by default and can accept logprobs when provided.
