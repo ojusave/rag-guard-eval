@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="EvalInput flows through RAGGuardEvaluator into the four diagnostic pillars and produces an EvalReport." width="960" />
+  <img src="docs/architecture.jpg" alt="rag-guard-eval architecture: EvalInput → RAGGuardEvaluator (Groundedness, RAG Efficiency, Uncertainty, Safety Guardrails, Custom SDK) with pluggable ScoringBackends (Lexical / NLI / LLM-as-a-Judge) → Policy Gate & Telemetry / EvalReport." width="960" />
 </p>
 
 ## Why `rag-guard-eval`?
