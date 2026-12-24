@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "rag-guard-eval: Unified Diagnostic Evaluation for RAG Groundedness, Efficiency, and Safety"
+title: "rag-guard-eval: Joint Diagnostic Evaluation of RAG Efficiency, Groundedness, and Real-Time Safety Guardrails"
 type: software
 authors:
   - family-names: Save
